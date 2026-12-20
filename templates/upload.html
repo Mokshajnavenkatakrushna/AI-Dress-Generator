@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Dress Generator | Local</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="background-animation"></div>
+    <div class="container glass-panel">
+        <header>
+            <h1>AI Dress Generator</h1>
+            <p>100% Local & Privacy Focused</p>
+        </header>
+        <main>
+            <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
+                <div class="upload-area" id="dropZone">
+                    <div class="upload-icon">✨</div>
+                    <p>Drag & drop your portrait here</p>
+                    <p class="sub-text">or click to browse</p>
+                    <input type="file" name="file" id="fileInput" accept="image/*" required>
+                    <img id="imagePreview" src="" alt="Preview" style="display: none;">
+                </div>
+                
+                <div class="input-group">
+                    <label for="prompt">What do you want to wear?</label>
+                    <input type="text" name="prompt" id="prompt" placeholder="e.g. 'add a professional black business suit'" required>
+                    <div class="chip-container">
+                        <span class="prompt-chip">add doctor coat</span>
+                        <span class="prompt-chip">add police uniform</span>
+                        <span class="prompt-chip">add lawyer dress</span>
+                        <span class="prompt-chip">add army uniform</span>
+                    </div>
+                </div>
+                
+                <button type="submit" id="generateBtn" class="btn primary-btn">
+                    <span>Generate Magic</span>
+                    <div class="loader" id="btnLoader" style="display: none;"></div>
+                </button>
+            </form>
+            <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+                <div class="spinner"></div>
+                <h2>Synthesizing your new look...</h2>
+                <p>Running local AI models on your machine. This might take a minute depending on your GPU.</p>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

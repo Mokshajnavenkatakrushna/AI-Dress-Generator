@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your New Look | AI Dress Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="background-animation"></div>
+    <div class="container glass-panel wide-panel">
+        <header>
+            <h1>Generation Complete</h1>
+            <p>Your new style synthesized entirely on your local machine.</p>
+        </header>
+        <main class="result-grid">
+            <div class="image-card">
+                <h3>Original</h3>
+                <img src="{{ url_for('uploaded_file', filename=original) }}" alt="Original Image">
+            </div>
+            <div class="image-card glow-card">
+                <h3>AI Generated</h3>
+                <img src="{{ url_for('output_file', filename=result) }}" alt="Generated Image">
+            </div>
+        </main>
+        <footer class="action-footer">
+            <a href="/" class="btn secondary-btn">Try Another Style</a>
+            <a href="{{ url_for('output_file', filename=result) }}" download="AI_Dress.png" class="btn primary-btn" style="text-align: center;">Download High-Res</a>
+        </footer>
+    </div>
+</body>
+</html>
